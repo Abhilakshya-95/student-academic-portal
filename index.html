@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic & Community Portal</title>
+    <link rel="stylesheet" href="styles-E3JCXKQB.css">
+    <script src="main-OUP2QSM6.js" type="module" defer></script>
+    <script src="polyfills-XAVRA4OB.js" type="module" defer></script>
+    <script src="drag-drop.js" defer></script>
+    <link rel="stylesheet" href="drag-drop.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            background: linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .logo {
+            max-width: 150px;
+            margin-bottom: 10px;
+        }
+        .hero {
+            background-color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-image-container {
+            margin-bottom: 20px;
+        }
+        .hero-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .placeholder-image {
+            width: 100%;
+            max-width: 600px;
+            height: 300px;
+            margin: 0 auto;
+            background-color: #e9ecef;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .placeholder-image p {
+            margin: 5px 0;
+            color: #495057;
+            font-size: 16px;
+        }
+        .hero h1 {
+            color: #0b1a51;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        .content-section {
+            background-color: white;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .content-section:hover {
+            transform: translateY(-5px);
+        }
+        .content-section h2 {
+            color: #0b1a51;
+            border-bottom: 2px solid #f8c400;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .button {
+            display: inline-block;
+            background-color: #f8c400;
+            color: #0b1a51;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .button:hover {
+            background-color: #0b1a51;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+        }
+        footer {
+            background: linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+            position: relative;
+            bottom: 0;
+            width: 100%;
+            box-shadow: 0 -10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 1.5rem;
+            padding-right: 20px;
+        }
+        
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        /* Certificate Tabs Styles */
+        .certificate-tabs {
+            margin-top: 2rem;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #f0f0f0;
+            gap: 8px;
+        }
+        
+        .tab-button {
+            background-color: #f8f9fa;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            padding: 12px 24px;
+            margin-right: 5px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .tab-button:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+        
+        .tab-button.active {
+            background: linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);
+            color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 25px;
+            border-radius: 10px;
+            background-color: #fff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+        
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .certificate-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid #0b1a51;
+        }
+        
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .certificate-card h3 {
+            margin-top: 0;
+            color: #0b1a51;
+        }
+        
+        .download-button {
+            display: inline-block;
+            background-color: #0b1a51;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 30px;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .download-button:hover {
+             background-color: #1a3380;
+             transform: translateY(-2px);
+             box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+         }
+         
+         .badges-container {
+             display: flex;
+             justify-content: space-around;
+             flex-wrap: wrap;
+             margin-top: 2rem;
+         }
+         
+         .badge {
+             text-align: center;
+             margin: 1rem;
+             transition: transform 0.3s ease;
+         }
+         
+         .badge:hover {
+             transform: scale(1.05);
+         }
+         
+         .badge img {
+             border-radius: 50%;
+             border: 3px solid #0b1a51;
+             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+         }
+         
+         /* Accommodation Listings Styles */
+         .accommodation-listings {
+             display: flex;
+             flex-wrap: wrap;
+             gap: 20px;
+             margin-top: 1.5rem;
+         }
+         
+         .listing-card {
+             background-color: #f9f9f9;
+             border-radius: 12px;
+             padding: 25px;
+             box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+             flex: 1 1 300px;
+             margin-bottom: 15px;
+             transition: all 0.3s ease;
+             border-left: 4px solid #0b1a51;
+         }
+         
+         .listing-card:hover {
+             transform: translateY(-5px);
+             box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+         }
+         
+         .listing-card h3 {
+             color: #0b1a51;
+             margin-top: 0;
+             margin-bottom: 10px;
+         }
+         
+         .listing-card p {
+             margin-bottom: 8px;
+         }
+         
+         .action-button {
+             display: inline-block;
+             background-color: #0b1a51;
+             color: white;
+             padding: 10px 20px;
+             text-decoration: none;
+             border-radius: 30px;
+             margin-top: 15px;
+             transition: all 0.3s ease;
+             box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+         }
+         
+         .action-button:hover {
+             background-color: #1a3380;
+             transform: translateY(-2px);
+             box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+         }
+    </style>
+    <script>
+        function openCertTab(tabName) {
+            // Hide all tab contents
+            var tabContents = document.getElementsByClassName("tab-content");
+            for (var i = 0; i < tabContents.length; i++) {
+                tabContents[i].classList.remove("active");
+            }
+            
+            // Remove active class from all tab buttons
+            var tabButtons = document.getElementsByClassName("tab-button");
+            for (var i = 0; i < tabButtons.length; i++) {
+                tabButtons[i].classList.remove("active");
+            }
+            
+            // Show the selected tab content and mark button as active
+            document.getElementById(tabName).classList.add("active");
+            event.currentTarget.classList.add("active");
+        }
+    </script>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div style="width:150px;height:150px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;font-size:32px;margin:0 auto 1.5rem;box-shadow:0 10px 20px rgba(0,0,0,0.2);border:4px solid #f8c400;">SACP</div>
+            <h1 style="font-size:2.8em;text-shadow:2px 2px 4px rgba(0,0,0,0.3);">Student Academic & Community Portal</h1>
+            <p style="font-size:1.2em;max-width:800px;margin:1rem auto;color:#f8f9fa;">Your one-stop platform for academic resources, community connections, and campus life</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-image-container">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAwIiBoZWlnaHQ9IjMwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3JhZCIgeDE9IjAlIiB5MT0iMCUiIHgyPSIxMDAlIiB5Mj0iMTAwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwYjFhNTEiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzFhMzM4MCIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9InNoaW5lIiB4MT0iMCUiIHkxPSIwJSIgeDI9IjEwMCUiIHkyPSIwJSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9InJnYmEoMjU1LDI1NSwyNTUsMCkiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iNTAlIiBzdG9wLWNvbG9yPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMykiIC8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0icmdiYSgyNTUsMjU1LDI1NSwwKSIgLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgPC9kZWZzPgogIDxyZWN0IHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjZjRmNGY0IiByeD0iMTIiIC8+CiAgPHJlY3QgeD0iMjAiIHk9IjIwIiB3aWR0aD0iNTYwIiBoZWlnaHQ9IjI2MCIgZmlsbD0idXJsKCNncmFkKSIgcng9IjEyIiAvPgogIDwhLS0gRGVzayAtLT4KICA8cmVjdCB4PSI4MCIgeT0iMTUwIiB3aWR0aD0iNDQwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjOGI0NTEzIiByeD0iMiIgLz4KICA8cmVjdCB4PSI4NSIgeT0iMTcwIiB3aWR0aD0iNDMwIiBoZWlnaHQ9IjYwIiBmaWxsPSIjYTI1MjE3IiByeD0iMiIgLz4KICA8IS0tIExhcHRvcCAtLT4KICA8cmVjdCB4PSIyMDAiIHk9IjEwMCIgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMzMzMiIHJ4PSI1IiAvPgogIDxyZWN0IHg9IjIxMCIgeT0iMTEwIiB3aWR0aD0iMTYwIiBoZWlnaHQ9IjkwIiBmaWxsPSIjMjIyIiByeD0iMiIgLz4KICA8cmVjdCB4PSIyMTUiIHk9IjExNSIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI4MCIgZmlsbD0iIzBiMWE1MSIgcng9IjEiIC8+CiAgPHJlY3QgeD0iMjIwIiB5PSIxMjAiIHdpZHRoPSIxNDAiIGhlaWdodD0iNzAiIGZpbGw9IiMxYTMzODAiIHJ4PSIxIiAvPgogIDxyZWN0IHg9IjIyMCIgeT0iMTIwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjcwIiBmaWxsPSJ1cmwoI3NoaW5lKSIgcng9IjEiIG9wYWNpdHk9IjAuNSIgLz4KICA8IS0tIEJvb2tzIC0tPgogIDxyZWN0IHg9IjEwMCIgeT0iMTAwIiB3aWR0aD0iNjAiIGhlaWdodD0iNTAiIGZpbGw9IiNmOGM0MDAiIHJ4PSIyIiAvPgogIDxyZWN0IHg9IjExMCIgeT0iOTAiIHdpZHRoPSI2MCIgaGVpZ2h0PSI1MCIgZmlsbD0iIzBiMWE1MSIgcng9IjIiIC8+CiAgPHJlY3QgeD0iMTIwIiB5PSI4MCIgd2lkdGg9IjYwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZjhjNDAwIiByeD0iMiIgLz4KICA8IS0tIENvZmZlZSBNdWcgLS0+CiAgPGNpcmNsZSBjeD0iNDIwIiBjeT0iMTIwIiByPSIyNSIgZmlsbD0iI2ZmZiIgLz4KICA8Y2lyY2xlIGN4PSI0MjAiIGN5PSIxMjAiIHI9IjIwIiBmaWxsPSIjZjhjNDAwIiAvPgogIDxyZWN0IHg9IjQ0MCIgeT0iMTEwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjAiIGZpbGw9IiNmZmYiIHJ4PSI1IiAvPgogIDwhLS0gTm90ZWJvb2sgLS0+CiAgPHJlY3QgeD0iMTAwIiB5PSIxNzAiIHdpZHRoPSI4MCIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZiIgcng9IjEiIC8+CiAgPHJlY3QgeD0iMTAwIiB5PSIxODAiIHdpZHRoPSI4MCIgaGVpZ2h0PSI0MCIgZmlsbD0iI2YwZjBmMCIgcng9IjEiIC8+CiAgPGxpbmUgeDE9IjExMCIgeTE9IjE5MCIgeDI9IjE3MCIgeTI9IjE5MCIgc3Ryb2tlPSIjY2NjIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjExMCIgeTE9IjIwMCIgeDI9IjE3MCIgeTI9IjIwMCIgc3Ryb2tlPSIjY2NjIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPGxpbmUgeDE9IjExMCIgeTE9IjIxMCIgeDI9IjE3MCIgeTI9IjIxMCIgc3Ryb2tlPSIjY2NjIiBzdHJva2Utd2lkdGg9IjEiIC8+CiAgPCEtLSBQZW4gLS0+CiAgPGxpbmUgeDE9IjE5MCIgeTE9IjE3MCIgeDI9IjIyMCIgeTI9IjIwMCIgc3Ryb2tlPSIjMzMzIiBzdHJva2Utd2lkdGg9IjMiIC8+CiAgPCEtLSBUZXh0IC0tPgogIDx0ZXh0IHg9IjMwMCIgeT0iNjAiIGZvbnQtZmFtaWx5PSJTZWdvZSBVSSwgVGFob21hLCBHZW5ldmEsIFZlcmRhbmEsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+U3R1ZGVudCBTdHVkeSBEZXNrPC90ZXh0PgogIDx0ZXh0IHg9IjMwMCIgeT0iODUiIGZvbnQtZmFtaWx5PSJTZWF1ZSBVSSwgVGFob21hLCBHZW5ldmEsIFZlcmRhbmEsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IndoaXRlIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5BY2FkZW1pYyAmYW1wOyBDb21tdW5pdHkgUG9ydGFsPC90ZXh0PgogIDwhLS0gU2hpbmUgRWZmZWN0IC0tPgogIDxyZWN0IHg9IjAiIHk9IjAiIHdpZHRoPSI2MDAiIGhlaWdodD0iMzAwIiBmaWxsPSJ1cmwoI3NoaW5lKSIgb3BhY2l0eT0iMC4zIj4KICAgIDxhbmltYXRlIGF0dHJpYnV0ZU5hbWU9IngiIGZyb209Ii02MDAiIHRvPSI2MDAiIGR1cj0iM3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiAvPgogIDwvcmVjdD4KPC9zdmc+" alt="Student Study Desk" class="hero-image">
+            </div>
+            <div class="hero-content" style="position:relative;z-index:2;">
+                <h1 style="font-size:2.8em;margin-bottom:15px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;">Welcome to Your Academic & Community Hub</h1>
+                <p style="font-size:1.2em;max-width:700px;margin:0 auto 25px;color:#555;line-height:1.8;">Access study materials, find accommodation, and connect with your university community all in one place. Your journey to academic success starts here.</p>
+                <a href="#" class="button" style="padding:15px 30px;font-size:1.1em;">Explore Resources</a>
+            </div>
+            <div style="position:absolute;bottom:-5px;left:0;width:100%;height:10px;background:linear-gradient(90deg, #f8c400 0%, #0b1a51 100%);opacity:0.7;border-radius:0 0 10px 10px;"></div>
+        </section>
+
+        <section class="upload-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Upload Resources</h2>
+            </div>
+            <p class="upload-instructions">Share your notes, assignments, or study materials with the community. Simply drag and drop files below or click to browse.</p>
+            
+            <div id="drop-area">
+                <p>Drag & drop files here</p>
+                <div class="file-input-wrapper">
+                    <label for="fileInput" class="file-input-button">Browse Files</label>
+                    <input type="file" id="fileInput" multiple>
+                </div>
+            </div>
+            
+            <div id="file-list">
+                <!-- Files will appear here after selection -->
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Study Resources</h2>
+            </div>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Access a comprehensive collection of lecture notes, study guides, and reference materials contributed by seniors and peers.</p>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">All materials are moderated to ensure quality and relevance to your curriculum.</p>
+            <a href="#" class="button" style="margin-top:15px;background-color:#0b1a51;color:white;">Browse Resources</a>
+        </section>
+
+        <section class="content-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Previous Year Papers</h2>
+            </div>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Browse through our extensive library of previous year examination papers organized by course, semester, and year.</p>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Prepare effectively with access to question papers and solution guides from past academic years.</p>
+            <a href="#" class="button" style="margin-top:15px;background-color:#0b1a51;color:white;">View Papers</a>
+        </section>
+
+        <section class="content-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">AI-Powered Doubt Solver</h2>
+            </div>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Get instant answers to your academic questions with our syllabus-specific AI assistant using Retrieval-Augmented Generation (RAG) technology.</p>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Our system ensures accurate and personalized learning support tailored to your institution's curriculum.</p>
+            <a href="#" class="button" style="margin-top:15px;background-color:#0b1a51;color:white;">Ask a Question</a>
+        </section>
+
+        <section class="content-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Course Materials</h2>
+            </div>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Access course-specific study materials organized by department and semester.</p>
+            
+            <!-- Certificate Tabs -->
+            <div class="certificate-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-button active" onclick="openCertTab('engineering')">Engineering</button>
+                    <button class="tab-button" onclick="openCertTab('science')">Science</button>
+                    <button class="tab-button" onclick="openCertTab('business')">Business</button>
+                    <button class="tab-button" onclick="openCertTab('humanities')">Humanities</button>
+                </div>
+                
+                <!-- Tab Content -->
+                <div id="engineering" class="tab-content active">
+                    <div class="certificate-card">
+                        <h3>Computer Science Fundamentals</h3>
+                        <p>First Year, Semester 1</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                    <div class="certificate-card">
+                        <h3>Data Structures and Algorithms</h3>
+                        <p>Second Year, Semester 1</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                </div>
+                
+                <div id="science" class="tab-content">
+                    <div class="certificate-card">
+                        <h3>Physics for Engineers</h3>
+                        <p>First Year, Semester 1</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                    <div class="certificate-card">
+                        <h3>Advanced Calculus</h3>
+                        <p>First Year, Semester 2</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                </div>
+                
+                <div id="business" class="tab-content">
+                    <div class="certificate-card">
+                        <h3>Principles of Management</h3>
+                        <p>Second Year, Semester 1</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                    <div class="certificate-card">
+                        <h3>Financial Accounting</h3>
+                        <p>Second Year, Semester 2</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                </div>
+                
+                <div id="humanities" class="tab-content">
+                    <div class="certificate-card">
+                        <h3>Technical Communication</h3>
+                        <p>First Year, Semester 2</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                    <div class="certificate-card">
+                        <h3>Professional Ethics</h3>
+                        <p>Third Year, Semester 1</p>
+                        <a href="#" class="download-button" download>Download Materials</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"></circle><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Academic Achievements</h2>
+            </div>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Recognition badges earned for academic excellence and contributions.</p>
+            <div class="badges-container">
+                <div class="badge">
+                    <div style="width:100px;height:100px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;box-shadow:0 10px 20px rgba(0,0,0,0.1);border:3px solid #f8c400;">DL</div>
+                    <p style="font-weight:600;color:#0b1a51;margin-top:10px;font-size:1.1em;">Dean's List</p>
+                </div>
+                <div class="badge">
+                    <div style="width:100px;height:100px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;box-shadow:0 10px 20px rgba(0,0,0,0.1);border:3px solid #f8c400;">TA</div>
+                    <p style="font-weight:600;color:#0b1a51;margin-top:10px;font-size:1.1em;">Teaching Assistant</p>
+                </div>
+                <div class="badge">
+                    <div style="width:100px;height:100px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:bold;box-shadow:0 10px 20px rgba(0,0,0,0.1);border:3px solid #f8c400;">RS</div>
+                    <p style="font-weight:600;color:#0b1a51;margin-top:10px;font-size:1.1em;">Research Scholar</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <div style="display:flex;align-items:center;margin-bottom:15px;">
+                <div style="width:50px;height:50px;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-right:15px;box-shadow:0 5px 10px rgba(0,0,0,0.1);">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+                </div>
+                <h2 style="margin:0;background:linear-gradient(135deg, #0b1a51 0%, #1a3380 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Accommodation Listings</h2>
+            </div>
+            <p style="font-size:1.1em;line-height:1.6;color:#555;">Verified roommate and PG listings for safe accommodation searches.</p>
+            
+            <div class="accommodation-listings">
+                <div class="listing-card">
+                    <h3>University Hostel Vacancies</h3>
+                    <p>On-campus accommodation options with various amenities.</p>
+                    <p><strong>Location:</strong> University Campus</p>
+                    <p><strong>Available:</strong> 15 spots</p>
+                    <a href="#" class="action-button">View Details</a>
+                </div>
+                
+                <div class="listing-card">
+                    <h3>Verified PG Accommodations</h3>
+                    <p>Off-campus paying guest accommodations verified by the university.</p>
+                    <p><strong>Location:</strong> Within 2km radius of campus</p>
+                    <p><strong>Options:</strong> Single, Double, Triple sharing</p>
+                    <a href="#" class="action-button">Browse Listings</a>
+                </div>
+                
+                <div class="listing-card">
+                    <h3>Roommate Matching</h3>
+                    <p>Find compatible roommates based on preferences and lifestyle.</p>
+                    <p><strong>Verification:</strong> Institutional email required</p>
+                    <a href="#" class="action-button">Find Roommates</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 style="color:#f8c400;font-size:1.4em;margin-bottom:15px;">Student Academic & Community Portal</h3>
+                    <p style="line-height:1.6;color:#e0e0e0;">A centralized platform for academic resources and community needs.</p>
+                    <p style="line-height:1.6;color:#e0e0e0;">Secured with institutional email-based login for your protection.</p>
+                    <div style="margin-top:20px;display:flex;gap:15px;">
+                        <a href="#" style="color:white;font-size:20px;" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+                        </a>
+                        <a href="#" style="color:white;font-size:20px;" aria-label="Twitter">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+                        </a>
+                        <a href="#" style="color:white;font-size:20px;" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3 style="color:#f8c400;font-size:1.4em;margin-bottom:15px;">Quick Links</h3>
+                    <ul style="padding-left:0;">
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#e0e0e0;text-decoration:none;transition:all 0.3s ease;display:flex;align-items:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            Study Resources
+                        </a></li>
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#e0e0e0;text-decoration:none;transition:all 0.3s ease;display:flex;align-items:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            Previous Year Papers
+                        </a></li>
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#e0e0e0;text-decoration:none;transition:all 0.3s ease;display:flex;align-items:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            AI Doubt Solver
+                        </a></li>
+                        <li style="margin-bottom:10px;"><a href="#" style="color:#e0e0e0;text-decoration:none;transition:all 0.3s ease;display:flex;align-items:center;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                            Accommodation
+                        </a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 style="color:#f8c400;font-size:1.4em;margin-bottom:15px;">Login</h3>
+                    <p style="line-height:1.6;color:#e0e0e0;">Access using your institutional email ID for security.</p>
+                    <a href="#" class="action-button" style="margin-top:15px;background-color:#f8c400;color:#0b1a51;border:none;padding:12px 25px;border-radius:30px;font-weight:bold;display:inline-block;transition:all 0.3s ease;box-shadow:0 4px 6px rgba(0,0,0,0.2);">Student Login</a>
+                </div>
+            </div>
+            <div class="footer-bottom" style="padding-top:20px;margin-top:20px;border-top:1px solid rgba(255,255,255,0.1);">
+                <p style="color:#e0e0e0;text-align:center;">&copy; 2023 Student Academic & Community Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
